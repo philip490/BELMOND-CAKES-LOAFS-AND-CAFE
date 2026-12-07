@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Belmond Cakes, Loafs and Cafe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e8;color:#222;font-family:Arial,sans-serif}
+header{background:#111;color:#d8b45a;padding:25px 18px;text-align:center}
+header h1{font-size:22px;margin:0}
+header p{color:#eee;font-size:12px}
+nav{display:flex;gap:8px;overflow-x:auto;background:#222;padding:12px}
+nav button{white-space:nowrap;background:#d8b45a;color:#111;border:0;padding:11px;border-radius:7px;font-weight:bold}
+main{padding:16px;max-width:900px;margin:auto}
+.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 9px #0001}
+h2{color:#9a7422;font-size:19px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+.action{background:#171717;color:#e4bd61;border:0;padding:12px 18px;border-radius:7px;font-weight:bold}
+.stat{display:inline-block;background:#f6edda;padding:15px;margin:5px;border-radius:9px;min-width:42%;text-align:center}
+.stat strong{display:block;font-size:23px;color:#96701d}
+.page{display:none}
+.page.active{display:block}
+.entry{border-bottom:1px solid #eee;padding:10px 0;overflow-wrap:anywhere}
+.small{font-size:12px;color:#777}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BELMOND</h1>
+<p>CAKES, LOAFS AND CAFE</p>
+<p>Luxury • Quality • Excellence</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Dashboard</button>
+<button onclick="showPage('staff')">Staff</button>
+<button onclick="showPage('stock')">Stock</button>
+<button onclick="showPage('customers')">Customers</button>
+<button onclick="showPage('orders')">Orders</button>
+<button onclick="showPage('feedback')">Feedback</button>
+<button onclick="showPage('duties')">Staff Duties</button>
+<button onclick="showPage('meetings')">Meetings</button>
+<button onclick="showPage('reports')">Reports</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+<div class="card">
+<h2>Welcome, Belmond</h2>
+<p>Business Management Dashboard</p>
+<div class="stat"><strong id="staffCount">0</strong>Staff</div>
+<div class="stat"><strong id="stockCount">0</strong>Stock Items</div>
+<div class="stat"><strong id="customerCount">0</strong>Customers</div>
+<div class="stat"><strong id="orderCount">0</strong>Orders</div>
+</div>
+<div class="card">
+<h2>Business Information</h2>
+<p>Business: Belmond Cakes, Loafs and Cafe</p>
+<p>Currency: Nigerian Naira (₦)</p>
+<p>Locations: Multiple locations</p>
+<p>Ordering: Online and walk-in</p>
+<p>Owner: Belmond</p>
+</div>
+</section>
+
+<section id="staff" class="page">
+<div class="card">
+<h2>Staff Registration</h2>
+<form onsubmit="addRecord(event,'staff','staffList',['name','role','phone'])">
+<label>Staff Name</label><input id="name" required>
+<label>Job Role</label>
+<select id="role">
+<option>Manager</option><option>Cashier</option>
+<option>Baker</option><option>Chef</option>
+<option>Waiter</option><option>Storekeeper</option>
+<option>Cleaner</option><option>Delivery Staff</option>
+</select>
+<label>Phone Number</label><input id="phone">
+<button class="action">Register Staff</button>
+</form>
+<div id="staffList"></div>
+</div>
+</section>
+
+<section id="stock" class="page">
+<div class="card">
+<h2>Stock and Inventory</h2>
+<form onsubmit="addRecord(event,'stock','stockList',['item','quantity','unit'])">
+<label>Item Name</label><input id="item" required>
+<label>Quantity</label><input id="quantity" type="number" min="0" required>
+<label>Unit</label><input id="unit" placeholder="kg, bags, cartons, pieces">
+<button class="action">Add Stock</button>
+</form>
+<div id="stockList"></div>
+</div>
+</section>
+
+<section id="customers" class="page">
+<div class="card">
+<h2>Customer Registration</h2>
+<form onsubmit="addRecord(event,'customers','customerList',['customer','customerPhone'])">
+<label>Customer Name</label><input id="customer" required>
+<label>Phone Number</label><input id="customerPhone">
+<button class="action">Save Customer</button>
+</form>
+<div id="customerList"></div>
+</div>
+</section>
+
+<section id="orders" class="page">
+<div class="card">
+<h2>Customer Orders</h2>
+<form onsubmit="addOrder(event)">
+<label>Customer Name</label><input id="orderCustomer" required>
+<label>Order Details</label><textarea id="orderDetails" required></textarea>
+<label>Order Type</label>
+<select id="orderType"><option>Walk-in</option><option>Online</option></select>
+<label>Amount (₦)</label><input id="amount" type="number" min="0" required>
+<button class="action">Save Order</button>
+</form>
+<div id="orderList"></div>
+</div>
+</section>
+
+<section id="feedback" class="page">
+<div class="card">
+<h2>Customer Compliments and Complaints</h2>
+<form onsubmit="addRecord(event,'feedback','feedbackList',['feedbackName','feedbackType','message'])">
+<label>Customer Name</label><input id="feedbackName" required>
+<label>Feedback Type</label>
+<select id="feedbackType"><option>Compliment</option><option>Complaint</option><option>Suggestion</option></select>
+<label>Message</label><textarea id="message" required></textarea>
+<button class="action">Submit Feedback</button>
+</form>
+<div id="feedbackList"></div>
+</div>
+</section>
+
+<section id="duties" class="page">
+<div class="card">
+<h2>Staff Duties and Obligations</h2>
+<form onsubmit="addRecord(event,'duties','dutyList',['dutyStaff','dutyTask','dueDate'])">
+<label>Staff Name</label><input id="dutyStaff" required>
+<label>Assigned Duty</label><textarea id="dutyTask" required></textarea>
+<label>Due Date</label><input id="dueDate" type="date">
+<button class="action">Assign Duty</button>
+</form>
+<div id="dutyList"></div>
+</div>
+</section>
+
+<section id="meetings" class="page">
+<div class="card">
+<h2>Staff Meeting Room</h2>
+<form onsubmit="addRecord(event,'meetings','meetingList',['meetingTitle','meetingDate','meetingLink'])">
+<label>Meeting Title</label><input id="meetingTitle" required>
+<label>Date and Time</label><input id="meetingDate" type="datetime-local" required>
+<label>Online Meeting Link (optional)</label><input id="meetingLink" type="url">
+<button class="action">Schedule Meeting</button>
+</form>
+<div id="meetingList"></div>
+<p class="small">Online meetings require a supported meeting service and its meeting link.</p>
+<h2>Meeting Minutes</h2>
+<form onsubmit="addRecord(event,'minutes','minutesList',['minutesTitle','minutesText'])">
+<label>Meeting</label><input id="minutesTitle" required>
+<label>Minutes and Decisions</label><textarea id="minutesText" required></textarea>
+<button class="action">Save Minutes</button>
+</form>
+<div id="minutesList"></div>
+</div>
+</section>
+
+<section id="reports" class="page">
+<div class="card">
+<h2>Business Reports</h2>
+<p>Total recorded sales</p>
+<h2 id="sales">₦0</h2>
+<p class="small">Based on orders entered in this browser. This is a basic summary, not an audited financial report.</p>
+</div>
+</section>
+
+</main>
+
+<footer>© Belmond Cakes, Loafs and Cafe</footer>
+
+<script>
+const sections=['staff','stock','customers','orders','feedback','duties','meetings','minutes'];
+function getData(key){
+try{return JSON.parse(localStorage.getItem('belmond_'+key)||'[]')}
+catch(e){return []}
+}
+function saveData(key,data){
+localStorage.setItem('belmond_'+key,JSON.stringify(data));
+}
+function safe(value){
+return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function addRecord(event,key,listId,fields){
+event.preventDefault();
+const record={};
+fields.forEach(id=>record[id]=document.getElementById(id).value);
+const data=getData(key);
+data.push(record);
+saveData(key,data);
+event.target.reset();
+render();
+}
+function addOrder(event){
+event.preventDefault();
+const data=getData('orders');
+data.push({
+orderCustomer:document.getElementById('orderCustomer').value,
+orderDetails:document.getElementById('orderDetails').value,
+orderType:document.getElementById('orderType').value,
+amount:Number(document.getElementById('amount').value)
+});
+saveData('orders',data);
+event.target.reset();
+render();
+}
+function display(key,id,fields){
+const target=document.getElementById(id);
+if(!target)return;
+target.innerHTML=getData(key).map((r,i)=>
+'<div class="entry">'+fields.map(f=>'<div>'+safe(r[f])+'</div>').join('')+
+'<button class="action" onclick="removeRecord(\''+key+'\','+i+')">Delete</button></div>'
+).join('')||'<p class="small">No records yet.</p>';
+}
+function removeRecord(key,index){
+const data=getData(key);
+data.splice(index,1);
+saveData(key,data);
+render();
+}
+function render(){
+display('staff','staffList',['name','role','phone']);
+display('stock','stockList',['item','quantity','unit']);
+display('customers','customerList',['customer','customerPhone']);
+display('orders','orderList',['orderCustomer','orderDetails','orderType','amount']);
+display('feedback','feedbackList',['feedbackName','feedbackType','message']);
+display('duties','dutyList',['dutyStaff','dutyTask','dueDate']);
+display('meetings','meetingList',['meetingTitle','meetingDate','meetingLink']);
+display('minutes','minutesList',['minutesTitle','minutesText']);
+document.getElementById('staffCount').textContent=getData('staff').length;
+document.getElementById('stockCount').textContent=getData('stock').length;
+document.getElementById('customerCount').textContent=getData('customers').length;
+document.getElementById('orderCount').textContent=getData('orders').length;
+const total=getData('orders').reduce((sum,o)=>sum+(Number(o.amount)||0),0);
+document.getElementById('sales').textContent='₦'+total.toLocaleString('en-NG');
+}
+render();
+</script>
+</body>
+</html>
