@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belmond Staff Registration</title>
+
+<style>
+body{
+  background:#f5f1e8;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+.card{
+  max-width:430px;
+  margin:35px auto;
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 3px 15px #0002;
+}
+h2{
+  text-align:center;
+  color:#a47b22;
+}
+label{
+  display:block;
+  margin-top:14px;
+}
+input{
+  width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #ccc;
+  border-radius:7px;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  background:#171717;
+  color:#e4bd61;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+}
+#message{
+  text-align:center;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Belmond Cakes, Loafs and Cafe</h2>
+<p>Staff Registration</p>
+
+<form id="staffForm">
+
+<label>Full Name</label>
+<input id="staffName" required>
+
+<label>Email Address</label>
+<input id="staffEmail" type="email" required>
+
+<label>Phone Number</label>
+<input id="staffPhone" required>
+
+<label>Create Password</label>
+<input id="staffPassword" type="password" minlength="6" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+<p id="message"></p>
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+setDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyCcN7KVj_tSQdOUCr8Whl5d3rozcrPznQ4",
+authDomain: "belmond-cakes-loafs-and-cafe.firebaseapp.com",
+projectId: "belmond-cakes-loafs-and-cafe",
+storageBucket: "belmond-cakes-loafs-and-cafe.firebasestorage.app",
+messagingSenderId: "1060179556222",
+appId: "1:1060179556222:web:acb5d3d0610ce91084652f"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+document.getElementById("staffForm").addEventListener("submit", async (event)=>{
+event.preventDefault();
+
+const message = document.getElementById("message");
+message.textContent = "Registering...";
+
+const name = document.getElementById("staffName").value.trim();
+const email = document.getElementById("staffEmail").value.trim();
+const phone = document.getElementById("staffPhone").value.trim();
+const password = document.getElementById("staffPassword").value;
+
+try{
+
+const result = await createUserWithEmailAndPassword(
+auth,email,password
+);
+
+await setDoc(doc(db,"staffApplications",result.user.uid),{
+name:name,
+email:email,
+phone:phone,
+status:"pending",
+role:"unassigned",
+createdAt:new Date()
+});
+
+message.textContent =
+"Registration received. Please wait for owner approval.";
+
+document.getElementById("staffForm").reset();
+
+}catch(error){
+
+message.textContent = error.message;
+
+}
+
+});
+
+</script>
+</body>
+</html>
