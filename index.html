@@ -35,8 +35,23 @@ footer{text-align:center;padding:25px;color:#777}
 <p>CAKES, LOAFS AND CAFE</p>
 <p>Luxury • Quality • Excellence</p>
 </header>
+<section id="loginPanel" class="card" style="max-width:420px;margin:30px auto">
+  <h2>Belmond Cakes, Loafs and Cafe</h2>
+  <p>Please sign in to access the business system.</p>
 
+  <form id="loginForm">
+    <label>Email Address</label>
+    <input id="loginEmail" type="email" required placeholder="Enter your email">
+
+    <label>Password</label>
+    <input id="loginPassword" type="password" required placeholder="Enter your password">
+
+    <button class="action" type="submit">Sign In</button>
+    <p id="loginMessage"></p>
+  </form>
+</section>
 <nav>
+<nav id="appNav" style="display:none">
 <button onclick="showPage('home')">Dashboard</button>
 <button onclick="showPage('staff')">Staff</button>
 <button onclick="showPage('stock')">Stock</button>
@@ -186,6 +201,7 @@ footer{text-align:center;padding:25px;color:#777}
 </section>
 
 </main>
+<main id="appMain" style="display:none">
 
 <footer>© Belmond Cakes, Loafs and Cafe</footer>
 
@@ -261,7 +277,12 @@ document.getElementById('sales').textContent='₦'+total.toLocaleString('en-NG')
 render();
 </script><script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -277,7 +298,50 @@ render();
 
   window.belmondAuth = getAuth(app);
   window.belmondDB = getFirestore(app);
+const ownerUID = "xd1n1DYWYaVwyXoz6O2OsjiMlME3";
 
+const loginForm = document.getElementById("loginForm");
+const loginPanel = document.getElementById("loginPanel");
+const loginMessage = document.getElementById("loginMessage");
+const appNav = document.getElementById("appNav");
+const appMain = document.getElementById("appMain");
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  loginMessage.textContent = "Signing in...";
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(
+      window.belmondAuth,
+      email,
+      password
+    );
+  } catch (error) {
+    loginMessage.textContent = "Login failed. Check your email and password.";
+  }
+});
+
+onAuthStateChanged(window.belmondAuth, async (user) => {
+  if (user && user.uid === ownerUID) {
+    loginPanel.style.display = "block";
+    loginPanel.style.display = "none";
+    appNav.style.display = "flex";
+    appMain.style.display = "block";
+  } else {
+    appNav.style.display = "none";
+    appMain.style.display = "none";
+    loginPanel.style.display = "block";
+
+    if (user) {
+      loginMessage.textContent = "This account is not authorised.";
+      await signOut(window.belmondAuth);
+    }
+  }
+});
   console.log("Belmond Firebase connected successfully.");
 </script>
 </body>
