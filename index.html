@@ -259,6 +259,26 @@ const total=getData('orders').reduce((sum,o)=>sum+(Number(o.amount)||0),0);
 document.getElementById('sales').textContent='₦'+total.toLocaleString('en-NG');
 }
 render();
+</script><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCcN7KVj_tSQdOUCr8Whl5d3rozcrPznQ4",
+    authDomain: "belmond-cakes-loafs-and-cafe.firebaseapp.com",
+    projectId: "belmond-cakes-loafs-and-cafe",
+    storageBucket: "belmond-cakes-loafs-and-cafe.firebasestorage.app",
+    messagingSenderId: "1060179556222",
+    appId: "1:1060179556222:web:acb5d3d0610ce91084652f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+
+  window.belmondAuth = getAuth(app);
+  window.belmondDB = getFirestore(app);
+
+  console.log("Belmond Firebase connected successfully.");
 </script>
 </body>
 </html>
