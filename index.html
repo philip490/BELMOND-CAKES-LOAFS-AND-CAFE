@@ -12,9 +12,30 @@ body{margin:0;background:#f5f1e8;color:#222;font-family:Arial,sans-serif}
 header{background:#111;color:#d8b45a;padding:25px 18px;text-align:center}
 header h1{font-size:22px;margin:0}
 header p{color:#eee;font-size:12px}
-nav{display:flex;gap:8px;overflow-x:auto;background:#222;padding:12px}
+nav{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:210px;
+  min-width:210px;
+  min-height:100vh;
+  background:#222;
+  padding:15px;
+  box-sizing:border-box;
+  float:left;
+}
+
+nav button{
+  width:100%;
+  text-align:left;
+}
 nav button{white-space:nowrap;background:#d8b45a;color:#111;border:0;padding:11px;border-radius:7px;font-weight:bold}
-main{padding:16px;max-width:900px;margin:auto}
+main{
+  padding:16px;
+  max-width:none;
+  margin-left:210px;
+  overflow:hidden;
+}
 .card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 9px #0001}
 h2{color:#9a7422;font-size:19px}
 input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccc;border-radius:7px;font-size:15px}
@@ -27,6 +48,22 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid
 .small{font-size:12px;color:#777}
 footer{text-align:center;padding:25px;color:#777}
 </style>
+@media(max-width:600px){
+  nav{
+    width:130px;
+    min-width:130px;
+  }
+
+  main{
+    margin-left:130px;
+    padding:10px;
+  }
+
+  nav button{
+    font-size:11px;
+    padding:9px 5px;
+  }
+}
 </head>
 <body>
 
