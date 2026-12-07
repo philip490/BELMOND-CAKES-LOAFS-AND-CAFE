@@ -67,6 +67,21 @@ button{
 <input id="staffEmail" type="email" required>
 
 <label>Phone Number</label>
+<label>Bank Name</label>
+<input id="bankName" required placeholder="Enter bank name">
+
+<label>Account Name</label>
+<input id="accountName" required placeholder="Enter account name">
+
+<label>Account Number</label>
+<input
+  id="accountNumber"
+  type="text"
+  inputmode="numeric"
+  maxlength="10"
+  pattern="[0-9]{10}"
+  required
+  placeholder="Enter 10-digit account number">
 <input id="staffPhone" required>
 
 <label>Create Password</label>
@@ -117,6 +132,9 @@ message.textContent = "Registering...";
 const name = document.getElementById("staffName").value.trim();
 const email = document.getElementById("staffEmail").value.trim();
 const phone = document.getElementById("staffPhone").value.trim();
+const bankName = document.getElementById("bankName").value.trim();
+const accountName = document.getElementById("accountName").value.trim();
+const accountNumber = document.getElementById("accountNumber").value.trim();
 const password = document.getElementById("staffPassword").value;
 
 try{
@@ -126,12 +144,15 @@ auth,email,password
 );
 
 await setDoc(doc(db,"staffApplications",result.user.uid),{
-name:name,
-email:email,
-phone:phone,
-status:"pending",
-role:"unassigned",
-createdAt:new Date()
+  name:name,
+  email:email,
+  phone:phone,
+  bankName:bankName,
+  accountName:accountName,
+  accountNumber:accountNumber,
+  status:"pending",
+  role:"unassigned",
+  createdAt:new Date()
 });
 
 message.textContent =
