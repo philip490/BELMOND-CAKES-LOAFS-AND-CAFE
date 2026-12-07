@@ -34,6 +34,9 @@ footer{text-align:center;padding:25px;color:#777}
 <h1>BELMOND</h1>
 <p>CAKES, LOAFS AND CAFE</p>
 <p>Luxury • Quality • Excellence</p>
+<button id="logoutButton" class="action" style="display:none">
+  Logout
+</button>
 </header>
 <section id="loginPanel" class="card" style="max-width:420px;margin:30px auto">
   <h2>Belmond Cakes, Loafs and Cafe</h2>
@@ -324,17 +327,23 @@ loginForm.addEventListener("submit", async (event) => {
     loginMessage.textContent = "Login failed. Check your email and password.";
   }
 });
+const logoutButton = document.getElementById("logoutButton");
+
+logoutButton.addEventListener("click", async () => {
+  await signOut(window.belmondAuth);
+});
 
 onAuthStateChanged(window.belmondAuth, async (user) => {
   if (user && user.uid === ownerUID) {
-    loginPanel.style.display = "block";
     loginPanel.style.display = "none";
     appNav.style.display = "flex";
     appMain.style.display = "block";
+    logoutButton.style.display = "inline-block";
   } else {
     appNav.style.display = "none";
     appMain.style.display = "none";
     loginPanel.style.display = "block";
+    logoutButton.style.display = "none";
 
     if (user) {
       loginMessage.textContent = "This account is not authorised.";
@@ -342,6 +351,7 @@ onAuthStateChanged(window.belmondAuth, async (user) => {
     }
   }
 });
+
   console.log("Belmond Firebase connected successfully.");
 </script>
 </body>
